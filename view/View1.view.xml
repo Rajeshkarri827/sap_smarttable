@@ -1,0 +1,38 @@
+<mvc:View
+    controllerName="naruto.smarttable.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:smartfilterbar="sap.ui.comp.smartfilterbar">
+
+    <Page id="page" title="Products">
+
+        <smartfilterbar:SmartFilterBar
+            id="smartFilterBar"
+            entitySet="Products"
+            persistencyKey="Smartfilterbarkey"
+            enableBasicSearch="true"
+            useToolbar="true">
+        </smartfilterbar:SmartFilterBar>
+
+        <smartTable:SmartTable
+            id="LineItemsSmartTable"
+            entitySet="Products"
+            tableType="Table"
+            enableExport="true"
+            useVariantManagement="true"
+            useTablePersonalisation="true"
+            header="Line Items"
+            showRowCount="true"
+            initiallyVisibleFields="ID,Name,Rating,Description"
+            enableAutoBinding="true"
+            smartFilterId="smartFilterBar"
+            editable="false"
+            class="sapUiResponsiveContentPadding"
+            enableAutoColumnWidth="true"
+            editTogglable="true">
+        </smartTable:SmartTable>
+
+    </Page>
+</mvc:View>
