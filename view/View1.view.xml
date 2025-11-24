@@ -1,38 +1,123 @@
 <mvc:View
     controllerName="naruto.smarttable.controller.View1"
-    xmlns:mvc="sap.ui.core.mvc"
+     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
-    xmlns:core="sap.ui.core"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
     xmlns:smartTable="sap.ui.comp.smarttable"
-    xmlns:smartfilterbar="sap.ui.comp.smartfilterbar">
-
-    <Page id="page" title="Products">
-
-        <smartfilterbar:SmartFilterBar
-            id="smartFilterBar"
-            entitySet="Products"
-            persistencyKey="Smartfilterbarkey"
-            enableBasicSearch="true"
-            useToolbar="true">
-        </smartfilterbar:SmartFilterBar>
-
-        <smartTable:SmartTable
-            id="LineItemsSmartTable"
-            entitySet="Products"
-            tableType="Table"
-            enableExport="true"
-            useVariantManagement="true"
-            useTablePersonalisation="true"
-            header="Line Items"
-            showRowCount="true"
-            initiallyVisibleFields="ID,Name,Rating,Description"
-            enableAutoBinding="true"
-            smartFilterId="smartFilterBar"
-            editable="false"
-            class="sapUiResponsiveContentPadding"
-            enableAutoColumnWidth="true"
-            editTogglable="true">
-        </smartTable:SmartTable>
-
-    </Page>
+    xmlns:core="sap.ui.core">
+   
+   <Page id="_IDGenPage"
+   title="Smart Table Example">
+    <content>
+ 
+    <smartFilterBar:SmartFilterBar
+        id="smartFilterBar"
+        entitySet="Products"
+        useDateRangeType="true"
+        enableBasicSearch="true"
+        liveMode="true"
+        persistencyKey="SmartFilter_Products"
+        search=".onSearch">
+      </smartFilterBar:SmartFilterBar>
+   
+      <smartTable:SmartTable
+        id="LineItemsSmartTable"
+        smartFilterId="smartFilterBar"
+        entitySet="Products"
+        tableType="Table"                                          
+        header="Products"
+        showRowCount="true"
+        enableAutoBinding="true"                  
+        enableExport="true"
+        beforeExport=".onBeforeExport"
+        useVariantManagement="true"
+        useTablePersonalisation="true"
+        beforeRebindTable=".onBeforeRebindTable"
+        initiallyVisibleFields="ID,Name,Price,Description"
+        showFullScreenButton="true">
+        <Table id="_IDGenTable1">
+                            <columns>
+                                <Column id="_IDGenColumn1" hAlign="Right">
+                                    <header>
+                                        <Text id="_IDGenText3" text="Category"/>
+                                    </header>
+                                    <customData>
+                <core:CustomData
+                    key="p13nData"
+                    value='\{"columnKey": "CategoryName", "leadingProperty": "Category/Name"}' />
+            </customData>
+            </Column>
+            <Column id="_IDGenColumn12" hAlign="Right">
+            <header>
+            <Text id="_IDGenText33" text="Supplier"/>
+            </header>
+            <customData>
+                <core:CustomData
+                    key="p13nData"
+                    value='\{"columnKey": "Supplier", "leadingProperty": "Supplier/Name"}' />
+            </customData>
+                </Column>
+                 <!-- <Column id="_IDGenColumn14" hAlign="Right">          
+                <customData>
+                <core:CustomData
+                    key="p13nData"
+                    value='\{"columnKey": "SupplierCity", "leadingProperty": "Supplier/Address/Country" ,"columnIndex": 12}' />
+            </customData>
+            <Text id="_IDGenText12" text="Supplier Country" />
+            </Column> -->
+ 
+                 <Column id="_IDGenColumn">
+                      <customData>
+                            <core:CustomData
+                                key="p13nData"
+                                value='\{"columnKey": "SupplierCity", "leadingProperty": "Supplier/Address", "columnIndex": 11}'
+                            />
+                        </customData>
+                        <Text id="_IDGenText1" text="Supplier City" />
+                    </Column>
+ 
+ 
+                     <Column id="_IDGenColumn5">
+                      <customData>
+                            <core:CustomData
+                                key="p13nData"
+                                value='\{"columnKey": "SupplierCountry", "leadingProperty": "Supplier/Address", "columnIndex": 14}'
+                            />
+                        </customData>
+                        <Text id="_IDGenText16" text="Supplier Country" />
+                    </Column>
+ 
+                     <Column id="_IDGenColumn54">
+                      <customData>
+                            <core:CustomData
+                                key="p13nData"
+                                value='\{"columnKey": "SupplierStreet", "leadingProperty": "Supplier/Address", "columnIndex": 10}'
+                            />
+                        </customData>
+                        <Text id="_IDGenText167" text="Supplier Street" />
+                    </Column>
+ 
+                         
+                            </columns>
+                            <items>
+ 
+                                <ColumnListItem id="_IDGenColumnListItem">
+                                    <cells>
+                    <Text id="_IDGenText2" text="{Category/Name}"/>
+                    <Text id="_IDGenText4" text="{Supplier/Name}"/>
+                    <Text id="_IDGenText5" text="{Supplier/Address/City}"/>
+                    <Text id="_IDGenText6" text="{Supplier/Address/Country}"/>
+                    <Text id="_IDGenText64" text="{Supplier/Address/Street}"/>      
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+ 
+     
+ 
+    </smartTable:SmartTable>
+     
+    </content>
+  </Page>
 </mvc:View>
+ 
